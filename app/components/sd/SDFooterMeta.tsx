@@ -26,14 +26,13 @@ export default function SDFooterMeta() {
 
   return (
     <footer className="relative z-10 flex flex-wrap items-center gap-x-[18px] gap-y-1 border-t border-sd-rule bg-sd-bg px-[18px] py-[10px] md:px-7 xl:px-8">
-      <span className={META_CLASS}>
-        <span className="text-sd-acid">●</span> ONLINE
+      {/* The label and spacer sit out phone widths: with them, the four
+          links don't fit on one line and the last one wraps alone. */}
+      <span className={`${META_CLASS} hidden sm:inline`}>
+        {sectionLabel(pathname)}
       </span>
-      <span className={META_CLASS}>{sectionLabel(pathname)}</span>
-      <span className={`${META_CLASS} hidden md:inline`}>
-        TORONTO · 43.65°N 79.38°W
-      </span>
-      <span className="flex-1" />
+      <span className={`${META_CLASS} hidden md:inline`}>TORONTO</span>
+      <span className="hidden flex-1 sm:block" />
       {SOCIALS.map((s) => (
         <a
           key={s.label}
@@ -45,7 +44,6 @@ export default function SDFooterMeta() {
           {s.label} ↗
         </a>
       ))}
-      <span className={`${META_CLASS} hidden md:inline`}>{pathname}</span>
     </footer>
   );
 }

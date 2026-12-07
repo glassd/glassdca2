@@ -93,7 +93,6 @@ function buildStats(
       label: "SHIPPED PROJECTS",
       to: "/projects",
     },
-    { n: s ? pad2(s.posts) : "—", label: "ESSAYS PUBLISHED", to: "/blog" },
   ];
 }
 
@@ -126,7 +125,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <span className={META}>IN TECHNOLOGY SINCE {CAREER_START_YEAR}</span>
           <div className="hidden h-px flex-1 bg-sd-rule2 md:block" />
           <span className={`${META} hidden md:inline`}>
-            FULL-STACK · IC · REMOTE-FIRST
+            FULL-STACK · REMOTE-FIRST
           </span>
         </div>
 
@@ -177,7 +176,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             when values vary in width ("15 yrs" vs "04"). Numbers use
             tabular-nums + whitespace-nowrap so they neither re-flow nor
             visually shift as the digit counts change. */}
-        <div className="mt-12 grid grid-cols-1 gap-px border border-sd-rule bg-sd-rule sm:grid-cols-3 xl:mt-16">
+        <div className="mt-12 grid grid-cols-1 gap-px border border-sd-rule bg-sd-rule sm:grid-cols-2 xl:mt-16">
           {statRows.map(({ n, label, to }) => {
             const cell = (
               <>

@@ -226,8 +226,8 @@ export default function Contact({ loaderData }: Route.ComponentProps) {
           {/* Left: direct contact + status */}
           <div>
             <p className="m-0 max-w-[460px] text-[14px] leading-[1.65] text-sd-dim md:text-[16px]">
-              If you&apos;re hiring, or know of a role you think I&apos;d fit,
-              send me a message. Same goes if you just liked a post.
+              Hiring for a role, or have a project you want built? Send me a
+              message. Same goes if you just liked a post.
             </p>
 
             <div className="mt-9 grid grid-cols-2 gap-px border border-sd-rule bg-sd-rule">
@@ -267,7 +267,10 @@ export default function Contact({ loaderData }: Route.ComponentProps) {
                 {[
                   ["01", "I read every message."],
                   ["02", "You get a reply within a day."],
-                  ["03", "If it's about a role, we set up a time to talk."],
+                  [
+                    "03",
+                    "If it's a role or a project, we set up a time to talk.",
+                  ],
                 ].map(([n, text]) => (
                   <li
                     key={n}
@@ -292,7 +295,7 @@ export default function Contact({ loaderData }: Route.ComponentProps) {
             <span className="pointer-events-none absolute -bottom-px -left-px h-2.5 w-2.5 border-b border-l border-sd-acid" />
             <span className="pointer-events-none absolute -bottom-px -right-px h-2.5 w-2.5 border-b border-r border-sd-acid" />
 
-            <div className={`${META_ACID} mb-6`}>// FORM_001</div>
+            <div className={`${META_ACID} mb-6`}>// SEND A MESSAGE</div>
 
             {data?.ok ? (
               <div className="border border-sd-acid p-4 font-sd-mono text-[12px] uppercase tracking-[0.06em] text-sd-acid">
@@ -336,7 +339,7 @@ export default function Contact({ loaderData }: Route.ComponentProps) {
                   type="text"
                   number="02"
                   label="SUBJECT"
-                  placeholder="a role you're hiring for"
+                  placeholder="a role, a project, a question"
                   maxLength={200}
                   error={data?.errors?.subject}
                   required
@@ -367,7 +370,6 @@ export default function Contact({ loaderData }: Route.ComponentProps) {
                   >
                     {sending ? "TRANSMITTING…" : "TRANSMIT ↗"}
                   </button>
-                  <span className={META}>⌘ + ENTER</span>
                 </div>
               </Form>
             )}
