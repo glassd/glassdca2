@@ -6,7 +6,8 @@ const NAV_ITEMS = [
   { num: "02", label: "ABOUT", to: "/about" },
   { num: "03", label: "PROJECTS", to: "/projects" },
   { num: "04", label: "BLOG", to: "/blog" },
-  { num: "05", label: "CONTACT", to: "/contact" },
+  { num: "05", label: "SERVICES", to: "/services" },
+  { num: "06", label: "CONTACT", to: "/contact" },
 ] as const;
 
 function isActive(itemTo: string, pathname: string) {
@@ -64,9 +65,12 @@ export default function SDNav() {
                 }
                 aria-current={active ? "page" : undefined}
               >
+                {/* Six items plus the CTA don't fit on one line between
+                    the md breakpoint and ~880px, so the index numbers sit
+                    out that range rather than wrapping the nav. */}
                 <span
                   className={
-                    "mr-1.5 " +
+                    "mr-1.5 hidden min-[880px]:inline " +
                     (active ? "text-sd-bg opacity-[0.55]" : "text-sd-faint")
                   }
                 >
@@ -98,9 +102,10 @@ export default function SDNav() {
         {open ? <CloseIcon /> : <HamburgerIcon />}
       </button>
 
-      {/* Mobile overlay */}
+      {/* Mobile overlay — scrolls, so a sixth item can't push the last
+          link or the CTA off the bottom of a short viewport. */}
       {open && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-sd-bg md:hidden">
+        <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-sd-bg md:hidden">
           <div className="flex items-center border-b border-sd-rule2 px-[18px] py-[14px]">
             <Link
               to="/"
@@ -133,7 +138,7 @@ export default function SDNav() {
                     to={item.to}
                     onClick={() => setOpen(false)}
                     className={
-                      "flex items-baseline gap-4 py-5 font-sd-display text-[32px] font-semibold tracking-[-0.02em] " +
+                      "flex items-baseline gap-4 py-4 font-sd-display text-[32px] font-semibold tracking-[-0.02em] " +
                       (active ? "text-sd-acid" : "text-sd-fg")
                     }
                     aria-current={active ? "page" : undefined}

@@ -13,7 +13,14 @@ export async function loader() {
     listProjectSlugs(),
   ]);
 
-  const staticPages = ["", "/about", "/projects", "/blog", "/contact"];
+  const staticPages = [
+    "",
+    "/about",
+    "/projects",
+    "/services",
+    "/blog",
+    "/contact",
+  ];
 
   const today = new Date().toISOString().split("T")[0];
 

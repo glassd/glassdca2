@@ -6,6 +6,7 @@ function sectionLabel(pathname: string): string {
   if (pathname.startsWith("/projects")) return "§ PROJECTS";
   if (pathname.startsWith("/blog/")) return "§ BLOG / POST";
   if (pathname.startsWith("/blog")) return "§ BLOG";
+  if (pathname.startsWith("/services")) return "§ SERVICES";
   if (pathname.startsWith("/contact")) return "§ CONTACT";
   return "§";
 }
