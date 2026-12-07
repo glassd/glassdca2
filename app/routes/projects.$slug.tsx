@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Link, data, redirect, useLoaderData } from "react-router";
 import type { Route } from "./+types/projects.$slug";
 import ReactMarkdown from "react-markdown";
-import { urlFor } from "../lib/sanity";
+import { shareImageUrl, urlFor } from "../lib/sanity";
 import { getProject } from "~/lib/queries.server";
 import {
   SITE_URL,
@@ -69,11 +69,7 @@ export function meta({ data: loaderData }: Route.MetaArgs) {
   let ogImage = DEFAULT_OG_IMAGE;
   if (project?.mainImage) {
     try {
-      ogImage = urlFor(project.mainImage)
-        .width(1200)
-        .height(630)
-        .fit("crop")
-        .url();
+      ogImage = shareImageUrl(project.mainImage);
     } catch {
       /* fall back to the site default */
     }

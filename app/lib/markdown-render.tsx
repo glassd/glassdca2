@@ -98,6 +98,50 @@ export function buildImageIndex(
   return map;
 }
 
+/**
+ * Wide enough for the body column at 2x density. `fit=max` below stops
+ * Sanity scaling a smaller upload up to this.
+ */
+const BODY_IMAGE_WIDTH = 1600;
+
+/**
+ * Body images arrive as the URL the studio's markdown plugin stored, and
+ * the plugin appends `?w=450` to every upload. The figure CSS then
+ * stretches that 450px image across the whole body column, so it renders
+ * soft on any screen and badly so at 2x density. Sanity's image CDN
+ * resizes and re-encodes on request, so ask it for the size the layout
+ * actually shows, in whatever format the browser takes.
+ *
+ * Only Sanity image URLs are touched. SVGs are skipped because there is
+ * nothing to gain and GIFs because they may be animated. A plain width is
+ * treated as the plugin's default and replaced; a URL that also pins a
+ * height or a format was edited by hand, so it is left as written.
+ */
+export function optimizedImageSrc(src: string, width = BODY_IMAGE_WIDTH) {
+  let url: URL;
+  try {
+    url = new URL(src);
+  } catch {
+    // Relative or malformed: not a Sanity asset, leave it as written.
+    return src;
+  }
+  if (
+    url.hostname !== "cdn.sanity.io" ||
+    !url.pathname.startsWith("/images/")
+  ) {
+    return src;
+  }
+  if (/\.(svg|gif)$/i.test(url.pathname)) return src;
+
+  const params = url.searchParams;
+  if (["h", "fm", "auto"].some((key) => params.has(key))) return src;
+
+  params.set("w", String(width));
+  params.set("fit", "max");
+  params.set("auto", "format");
+  return url.toString();
+}
+
 export function useMarkdownComponents(
   headingNumById: Map<string, string>,
   imgFigs: Map<string, number>,
@@ -160,11 +204,15 @@ export function useMarkdownComponents(
         );
       },
       img: ({ node: _n, src, alt }: any) => {
+        // The figure index is keyed by the src as written in the markdown,
+        // so look it up before rewriting the URL for delivery.
         const fig = (src && imgFigs.get(src)) ?? null;
         const padded = fig != null ? String(fig).padStart(2, "0") : null;
+        const deliverySrc =
+          typeof src === "string" ? optimizedImageSrc(src) : src;
         return (
           <figure>
-            <img src={src} alt={alt || ""} loading="lazy" />
+            <img src={deliverySrc} alt={alt || ""} loading="lazy" />
             {(alt || padded) && (
               <figcaption>
                 {padded && <span className="sd-fig">FIG. {padded}</span>}

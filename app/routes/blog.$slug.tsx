@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, data, useLoaderData } from "react-router";
 import type { Route } from "./+types/blog.$slug";
 import { client } from "../lib/sanity";
-import { urlFor } from "../lib/sanity";
+import { shareImageUrl, urlFor } from "../lib/sanity";
 import {
   SITE_URL,
   SITE_NAME,
@@ -131,9 +131,7 @@ export function meta({ data }: Route.MetaArgs) {
   const post = loaderData?.post;
   const { title, description, canonical, noindex } = resolvePostSeo(post);
 
-  const rawImage = post?.mainImage
-    ? urlFor(post.mainImage).width(1200).height(630).fit("crop").url()
-    : undefined;
+  const rawImage = post?.mainImage ? shareImageUrl(post.mainImage) : undefined;
   const ogImage = rawImage ?? DEFAULT_OG_IMAGE;
 
   const meta: any[] = [
