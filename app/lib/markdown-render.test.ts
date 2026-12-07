@@ -3,6 +3,7 @@ import {
   buildHeadings,
   buildImageIndex,
   estimateReadMinutes,
+  optimizedImageSrc,
   slugify,
   wordCount,
 } from "./markdown-render";
@@ -95,6 +96,51 @@ describe("buildImageIndex", () => {
 
   it("returns an empty index for a body with no images", () => {
     expect(buildImageIndex("just text", 1).size).toBe(0);
+  });
+});
+
+describe("optimizedImageSrc", () => {
+  const asset =
+    "https://cdn.sanity.io/images/abc123/production/0123abcd-2400x1350.png";
+
+  it("asks Sanity for a sized, auto-formatted version of a body image", () => {
+    const url = new URL(optimizedImageSrc(asset));
+    expect(url.origin + url.pathname).toBe(asset);
+    expect(url.searchParams.get("w")).toBe("1600");
+    expect(url.searchParams.get("fit")).toBe("max");
+    expect(url.searchParams.get("auto")).toBe("format");
+  });
+
+  it("keeps parameters the URL already carries", () => {
+    const url = new URL(optimizedImageSrc(`${asset}?rect=0,0,1200,600`));
+    expect(url.searchParams.get("rect")).toBe("0,0,1200,600");
+    expect(url.searchParams.get("auto")).toBe("format");
+  });
+
+  it("replaces the 450px width the studio's markdown plugin appends", () => {
+    const url = new URL(optimizedImageSrc(`${asset}?w=450`));
+    expect(url.searchParams.getAll("w")).toEqual(["1600"]);
+    expect(url.searchParams.get("auto")).toBe("format");
+  });
+
+  it("leaves a URL that pins its own height or format alone", () => {
+    expect(optimizedImageSrc(`${asset}?w=400&h=300`)).toBe(
+      `${asset}?w=400&h=300`,
+    );
+    expect(optimizedImageSrc(`${asset}?fm=jpg`)).toBe(`${asset}?fm=jpg`);
+  });
+
+  it("leaves images hosted anywhere else alone", () => {
+    const elsewhere = "https://example.com/images/diagram.png";
+    expect(optimizedImageSrc(elsewhere)).toBe(elsewhere);
+    expect(optimizedImageSrc("/local/diagram.png")).toBe("/local/diagram.png");
+  });
+
+  it("skips SVGs and GIFs", () => {
+    const svg = asset.replace(".png", ".svg");
+    const gif = asset.replace(".png", ".gif");
+    expect(optimizedImageSrc(svg)).toBe(svg);
+    expect(optimizedImageSrc(gif)).toBe(gif);
   });
 });
 
