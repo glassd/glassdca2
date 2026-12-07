@@ -130,9 +130,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         ) : (
           <DiagonalStripePattern />
         )}
-        <span className="absolute left-2.5 top-2.5 z-10 border border-sd-acid bg-sd-bg px-2 py-[3px] font-sd-mono text-[11px] uppercase tracking-[0.08em] text-sd-acid">
-          FIG. {num}
-        </span>
       </div>
 
       {/* Body */}

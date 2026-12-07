@@ -7,6 +7,7 @@ export default [
   route("projects/:slug", "routes/projects.$slug.tsx"),
   route("blog", "routes/blog.tsx"),
   route("blog/:slug", "routes/blog.$slug.tsx"),
+  route("services", "routes/services.tsx"),
   route("contact", "routes/contact.tsx"),
   route("contact/sent", "routes/contact.sent.tsx"),
   route("api/blog", "routes/api/blog.ts"),
